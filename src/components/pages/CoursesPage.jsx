@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import AOS from 'aos';
 import SEO from '../common/SEO';
 import SyllabusLeadForm from '../SyllabusLeadForm';
+import { cpatPhases } from '../../data/cpatSyllabus';
 import {
   FaStar,
   FaClock,
@@ -15,11 +16,17 @@ import {
   FaArrowRight,
   FaPhoneAlt,
   FaWhatsapp,
-  FaDownload
+  FaDownload,
+  FaLayerGroup,
+  FaChevronDown,
+  FaChevronUp,
+  FaAward
 } from 'react-icons/fa';
 
 const CoursesPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [activePhaseId, setActivePhaseId] = useState('phase-1');
+  const [expandedModule, setExpandedModule] = useState('01');
 
   useEffect(() => {
     AOS.refresh();
@@ -100,25 +107,27 @@ const CoursesPage = () => {
   ];
 
   const features = [
+    '15 Modules · 600 Training Hours',
     '100% Offline Classroom Training',
     'Real Company Data Training',
-    'Live GST Filing',
-    'Tally Prime Training',
-    'MS Excel Advanced',
-    'Winman Income Tax',
-    'Auditing & Taxation',
-    'TDS Filing',
-    'GCC VAT',
-    'Practical Accounting Exposure',
-    '1 Months Internship',
-    'Industry Recognized Certificates'
+    'Tally Prime & Live GST Filing',
+    'GSTR-9 / 9C & GST Audit',
+    'Income Tax & TRACES TDS Filing',
+    'Auditing & Corporate Compliance',
+    'ROC / MCA Filings (AOC-4, MGT-7)',
+    'Gulf VAT & Foreign Accounting',
+    'Advanced Excel & Power Query',
+    'AI for Accountants (ChatGPT)',
+    '1 Months FREE Internship & Placement'
   ];
+
+  const activePhase = cpatPhases.find((p) => p.id === activePhaseId) || cpatPhases[0];
 
   return (
     <main className="relative z-10 font-inter text-white bg-transparent pt-24 md:pt-28 pb-10">
       <SEO
         title="Best Practical Accounting & GST Course in Kozhikode | Acharya"
-        description="Enroll in C-PAT - Certified Professional Accounting Training. 4 months practical training + 1 months free internship in GST, Income Tax, Tally, and Auditing."
+        description="Enroll in C-PAT - Certified Professional Accounting Training. 3 months practical training + 1 months free internship (4 months total exposure) across 15 modules and 600 training hours."
         canonical="https://www.acharyaprofessionalaccountants.in/courses"
       />
       <style>{`
@@ -143,14 +152,19 @@ const CoursesPage = () => {
             </span>
           </h1>
 
-          <p className="text-lg md:text-xl text-boulder max-w-3xl leading-relaxed mb-8">
-            Hands-on accounting & GST training that makes you job-ready. Learn how accounting, GST, taxation, and audit actually run inside professional offices.
+          <p className="text-lg md:text-xl text-boulder max-w-3xl leading-relaxed mb-6">
+            A four-month, practice-first training programme for B.Com &amp; M.Com students — 15 modules and 600 training hours structured across 4 progressive career phases around real client work.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 mb-8">
+          <div className="flex flex-wrap items-center gap-3 mb-8">
             <div className="bg-secondary-dark/60 border border-primary-accent/20 rounded-full px-6 py-4 flex items-center gap-4 backdrop-blur shadow-lg">
               <span className="text-boulder text-sm md:text-base line-through">₹35,000</span>
               <span className="text-primary-accent text-xl md:text-2xl font-extrabold">₹20,000 ONLY</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 text-xs md:text-sm font-semibold">
+              <span className="bg-white/5 border border-white/10 rounded-full px-4 py-2 text-white">15 Modules</span>
+              <span className="bg-white/5 border border-white/10 rounded-full px-4 py-2 text-white">600 Training Hours</span>
+              <span className="bg-white/5 border border-white/10 rounded-full px-4 py-2 text-white">4 Career Phases</span>
             </div>
           </div>
 
@@ -161,7 +175,7 @@ const CoursesPage = () => {
               </div>
               <div>
                 <p className="text-xs text-boulder uppercase">Duration</p>
-                <p className="font-bold text-sm">4 Months Training</p>
+                <p className="font-bold text-sm">3 Months Training</p>
               </div>
             </div>
 
@@ -181,7 +195,7 @@ const CoursesPage = () => {
               </div>
               <div>
                 <p className="text-xs text-boulder uppercase">Total Exposure</p>
-                <p className="font-bold text-sm">5 Months Total Exposure</p>
+                <p className="font-bold text-sm">4 Months Total Exposure</p>
               </div>
             </div>
 
@@ -250,9 +264,214 @@ const CoursesPage = () => {
             <div className="text-primary-accent text-2xl">
               <FaFileSignature />
             </div>
-            <h4 className="text-white font-bold text-lg">5-Month Experience Certificate</h4>
-            <p className="text-boulder text-sm">In Audit & Taxation representing your combined training and internship workflows.</p>
+            <h4 className="text-white font-bold text-lg">4-Month Experience Certificate</h4>
+            <p className="text-boulder text-sm">In Audit &amp; Taxation representing your combined 3-month training and 1-month internship workflows.</p>
           </div>
+        </div>
+      </section>
+
+      {/* ===== DETAILED C-PAT SYLLABUS (4 PHASES · 15 MODULES · 600 HOURS) ===== */}
+      <section className="container mx-auto px-4 md:px-20 mb-16" data-aos="fade-up">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-primary-accent uppercase tracking-[0.2em] text-xs font-semibold mb-2">
+              From First Entry to First Job
+            </p>
+            <h2 className="font-montserrat text-2xl md:text-4xl font-bold relative inline-block">
+              Detailed Programme Syllabus
+              <span className="absolute left-0 bottom-[-8px] w-16 h-[3px] bg-primary-accent"></span>
+            </h2>
+          </div>
+          <p className="text-boulder text-sm md:text-base max-w-xl">
+            Structured across <strong className="text-white">4 progressive career phases</strong>, <strong className="text-white">15 practical modules</strong>, and <strong className="text-white">600 training hours</strong> with built-in revision checkpoints after every phase.
+          </p>
+        </div>
+
+        {/* Phase Tabs */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+          {cpatPhases.map((phase) => {
+            const isActive = phase.id === activePhaseId;
+            return (
+              <button
+                key={phase.id}
+                type="button"
+                onClick={() => {
+                  setActivePhaseId(phase.id);
+                  setExpandedModule(phase.modules[0].number);
+                }}
+                className={`text-left p-5 rounded-2xl border transition-all duration-300 ${
+                  isActive
+                    ? 'bg-primary-accent text-dark-bg border-primary-accent shadow-lg shadow-primary-accent/20'
+                    : 'bg-secondary-dark/60 text-white border-white/10 hover:border-primary-accent/40'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-1.5">
+                  <span
+                    className={`text-xs font-extrabold uppercase tracking-wider ${
+                      isActive ? 'text-dark-bg/80' : 'text-primary-accent'
+                    }`}
+                  >
+                    Phase {phase.phaseNumber}
+                  </span>
+                  <span
+                    className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                      isActive ? 'bg-dark-bg/15 text-dark-bg' : 'bg-white/5 text-boulder'
+                    }`}
+                  >
+                    {phase.modulesRange}
+                  </span>
+                </div>
+                <h3 className="font-montserrat font-bold text-base md:text-lg leading-snug mb-1">
+                  {phase.title}
+                </h3>
+                <p className={`text-xs line-clamp-2 ${isActive ? 'text-dark-bg/80' : 'text-boulder'}`}>
+                  {phase.summary}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Phase Modules */}
+        <div className="space-y-4">
+          {activePhase.modules.map((mod) => {
+            const isOpen = expandedModule === mod.number;
+            return (
+              <div
+                key={mod.number}
+                className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                  isOpen
+                    ? 'bg-secondary-dark/80 border-primary-accent/40 shadow-2xl'
+                    : 'bg-secondary-dark/45 border-white/10 hover:border-primary-accent/25'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setExpandedModule(isOpen ? null : mod.number)}
+                  className="w-full px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left"
+                >
+                  <div className="flex items-start sm:items-center gap-4">
+                    <span className="w-11 h-11 rounded-xl bg-primary-accent/15 border border-primary-accent/30 text-primary-accent font-montserrat font-extrabold flex items-center justify-center flex-shrink-0">
+                      {mod.number}
+                    </span>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 mb-1">
+                        <span className="text-[11px] uppercase tracking-wider font-bold text-primary-accent">
+                          Module {mod.number} · {mod.hours}
+                        </span>
+                        <span className="text-[11px] text-boulder hidden md:inline">
+                          | Prerequisite: {mod.prerequisite}
+                        </span>
+                      </div>
+                      <h4 className="font-montserrat font-bold text-lg md:text-xl text-white">
+                        {mod.title}
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between sm:justify-end gap-3 flex-wrap">
+                    <div className="flex flex-wrap gap-1.5">
+                      {mod.skills.slice(0, 3).map((skill) => (
+                        <span
+                          key={skill}
+                          className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-dark-bg/70 border border-white/10 text-gray-200"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-primary-accent flex-shrink-0">
+                      {isOpen ? <FaChevronUp className="text-xs" /> : <FaChevronDown className="text-xs" />}
+                    </span>
+                  </div>
+                </button>
+
+                {isOpen && (
+                  <div className="px-6 pb-6 pt-4 border-t border-white/10 space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      <div className="bg-dark-bg/60 rounded-xl p-5 border border-white/5">
+                        <h5 className="text-xs font-extrabold uppercase tracking-wider text-primary-accent mb-3">
+                          Detailed Topics &amp; Subtopics
+                        </h5>
+                        <ul className="space-y-2 text-sm text-gray-200">
+                          {mod.topics.map((topic) => (
+                            <li key={topic} className="flex items-start gap-2.5">
+                              <FaCheckCircle className="text-primary-accent mt-1 text-xs flex-shrink-0" />
+                              <span>{topic}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div className="bg-dark-bg/60 rounded-xl p-5 border border-white/5">
+                          <h5 className="text-xs font-extrabold uppercase tracking-wider text-primary-accent mb-2.5">
+                            Learning Objectives
+                          </h5>
+                          <ul className="space-y-1.5 text-sm text-boulder">
+                            {mod.objectives.map((obj) => (
+                              <li key={obj} className="flex items-start gap-2">
+                                <span className="text-primary-accent">•</span>
+                                <span>{obj}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="bg-dark-bg/60 rounded-xl p-5 border border-white/5">
+                          <h5 className="text-xs font-extrabold uppercase tracking-wider text-primary-accent mb-2.5">
+                            Practical Exercises &amp; Assessment
+                          </h5>
+                          <ul className="space-y-1.5 text-sm text-gray-200 mb-3">
+                            {mod.exercises.map((ex) => (
+                              <li key={ex} className="flex items-start gap-2">
+                                <FaLayerGroup className="text-primary-accent mt-1 text-xs flex-shrink-0" />
+                                <span>{ex}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          <p className="text-xs text-boulder border-t border-white/5 pt-2.5">
+                            <strong className="text-white">Assessment:</strong> {mod.assessment}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-primary-accent/10 border border-primary-accent/25 rounded-xl p-4 flex items-start gap-3">
+                      <FaAward className="text-primary-accent text-lg mt-0.5 flex-shrink-0" />
+                      <p className="text-sm text-white">
+                        <strong className="text-primary-accent uppercase text-xs tracking-wider mr-2">
+                          Learning Outcome:
+                        </strong>
+                        {mod.outcome}
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Phase Checkpoint Banner */}
+        <div className="mt-6 bg-gradient-to-r from-secondary-dark via-secondary-dark/80 to-dark-bg border-l-4 border-primary-accent rounded-r-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-primary-accent block mb-1">
+              Built-in Revision Checkpoint
+            </span>
+            <h4 className="font-montserrat font-bold text-white text-base md:text-lg">
+              {activePhase.checkpoint.title}
+            </h4>
+            <p className="text-boulder text-sm">{activePhase.checkpoint.desc}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            className="inline-flex items-center justify-center gap-2 bg-primary-accent text-dark-bg font-bold px-5 py-2.5 rounded-full text-xs uppercase tracking-wider hover:bg-korma hover:text-white transition-all flex-shrink-0"
+          >
+            <FaDownload />
+            <span>Full Syllabus PDF</span>
+          </button>
         </div>
       </section>
 
@@ -264,7 +483,7 @@ const CoursesPage = () => {
           </div>
           <h3 className="font-montserrat text-2xl md:text-3xl font-bold mb-2">Download Detailed Syllabus</h3>
           <p className="text-boulder text-sm md:text-base mb-6 max-w-xl mx-auto">
-            Enter your details to receive the complete course syllabus, fee structure, career opportunities, and placement information instantly.
+            Enter your details to receive the complete 15-module syllabus PDF (600 training hours across 4 phases), fee structure, and placement details instantly.
           </p>
 
           <button

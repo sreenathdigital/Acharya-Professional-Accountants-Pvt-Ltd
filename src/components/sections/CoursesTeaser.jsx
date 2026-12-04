@@ -36,17 +36,17 @@ const CoursesTeaser = () => {
                         </div>
 
                         <p className="text-boulder mb-8 text-sm md:text-base leading-relaxed">
-                            Hands-on accounting & GST training that makes you job-ready. Learn how accounting, GST, taxation, and audit actually run inside professional offices, followed by a 2-month internship.
+                            A four-month, practice-first training programme covering 15 modules and 600 training hours. Learn how accounting, GST, taxation, audit, Excel, and AI tools actually run inside professional offices, followed by a 1-month free internship.
                         </p>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 text-sm text-boulder">
                             <div className="flex items-center gap-2.5">
                                 <FaCheckCircle className="text-primary-accent" />
-                                <span>4 Months Training + 2 Months Free Internship</span>
+                                <span>3 Months Training + 1 Months Free Internship (4 Months Total)</span>
                             </div>
                             <div className="flex items-center gap-2.5">
                                 <FaCheckCircle className="text-primary-accent" />
-                                <span>Tally Prime, Excel, Winman GST & IT</span>
+                                <span>15 Modules · 600 Hours (Tally, GST, Tax, Excel &amp; AI)</span>
                             </div>
                             <div className="flex items-center gap-2.5">
                                 <FaCheckCircle className="text-primary-accent" />

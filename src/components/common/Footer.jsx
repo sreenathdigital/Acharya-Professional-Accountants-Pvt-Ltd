@@ -146,10 +146,10 @@ const Footer = () => {
                     {item === 'calculator'
                       ? 'Tax Calculator'
                       : item === 'fyugp internship'
-                      ? 'FYUGP Internship'
-                      : item === 'internship'
-                      ? 'Internship'
-                      : item.charAt(0).toUpperCase() + item.slice(1)}
+                        ? 'FYUGP Internship'
+                        : item === 'internship'
+                          ? 'Internship'
+                          : item.charAt(0).toUpperCase() + item.slice(1)}
                   </Link>
                 </li>
               ))}
@@ -237,7 +237,7 @@ const Footer = () => {
       <div className="py-6 border-t border-primary-accent/10 text-center relative z-10">
         <div className="container mx-auto px-5">
           <p className="text-boulder text-sm">
-            &copy; {currentYear} {siteConfig.legalName}. All Rights Reserved. | Designed & Developed by <a href="https://www.sreenathdev.online/" target="_blank" rel="noopener noreferrer" className="text-primary-accent hover:underline flex items-center gap-1 inline-flex"><IconHeart className="w-3 h-3 text-primary-accent" /> Sreenath K K</a>
+            &copy; {currentYear} {siteConfig.legalName}. All Rights Reserved. | Designed & Developed by <a href="https://www.sreenathdigital.in/" target="_blank" rel="noopener noreferrer" className="text-primary-accent hover:underline flex items-center gap-1 inline-flex"><IconHeart className="w-3 h-3 text-primary-accent" /> Sreenath K K</a>
           </p>
         </div>
       </div>
