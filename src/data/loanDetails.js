@@ -58,7 +58,7 @@ export const loanDetails = {
         seoTitle: 'Machinery Loan Consultants | Equipment Finance for Factories',
         seoDescription: 'Get quick machinery loans to upgrade your factory or plant. We assist with documentation and project reports for equipment finance.',
         keywords: 'machinery loan, equipment finance, factory loan, industrial loan, capex funding',
-        image: '/images/loans/machinery-loan.jpg',
+        image: '/images/loans/machinery-loan.webp',
         intro: 'Modernize your production line and increase efficiency with specialized Machinery Loans utilizing the equipment itself as collateral.',
         content: [
             {
